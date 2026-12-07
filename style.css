@@ -1,0 +1,82 @@
+:root { --fundo: #4a1fa8; --tinta: #ffffff; --peca: #f4f1fa; }
+:root[data-cor="rosa"] { --peca: #ff5fb4; }
+:root[data-cor="amarelo"] { --peca: #ffc629; }
+:root[data-cor="ciano"] { --peca: #35c8ee; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: #5c25bf linear-gradient(206deg, #cf068f, #9221bd 25%, #5c25bf 50%, #2445bf 75%, #006aa9);
+  color: var(--tinta);
+  font: 400 1rem/1.4 "Noto Sans", system-ui, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 30rem;
+  margin: auto;
+  padding: max(.5rem, env(safe-area-inset-top)) 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.peca { flex: 1; display: flex; flex-direction: column; align-items: center; }
+#cena, #reserva { flex: 1 1 14rem; min-height: 14rem; height: 0; }
+#cena { width: calc(100% + 3rem); margin: 0 -1.5rem; touch-action: pan-y; cursor: grab; }
+#cena:active { cursor: grabbing; }
+#reserva { width: 70%; fill: none; stroke: var(--peca); stroke-width: 4; }
+
+.cores { display: flex; }
+.cores button { width: 2.75rem; height: 2.75rem; padding: .7rem; border: 0; background: none; cursor: pointer; }
+.cores button::before {
+  content: ""; display: block; height: 100%; border-radius: 50%;
+  background: var(--c); outline: 2px solid transparent; outline-offset: 3px;
+}
+.cores [aria-pressed="true"]::before { outline-color: var(--tinta); }
+[data-cor="branco"] { --c: #f4f1fa; }
+[data-cor="rosa"] { --c: #ff5fb4; }
+[data-cor="amarelo"] { --c: #ffc629; }
+[data-cor="ciano"] { --c: #35c8ee; }
+
+h1 { margin-top: .75rem; line-height: 0; }
+h1 svg { width: 14rem; max-width: 100%; fill: currentColor; }
+h1 .fino { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linejoin: round; }
+.servico { margin-top: 1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.frase { margin: .25rem 0 1.1rem; font-style: italic; }
+
+nav { display: grid; gap: .5rem; }
+nav a {
+  display: flex; align-items: center; gap: .85rem;
+  min-height: 3.5rem; padding: 0 1.15rem;
+  border: 2px solid var(--tinta); border-radius: 1.75rem;
+  color: inherit; text-decoration: none;
+}
+nav svg { flex: none; width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav b { font-weight: 700; font-size: 1.0625rem; }
+nav small { margin-left: auto; font-size: .9375rem; min-width: 0; overflow-wrap: anywhere; text-align: right; }
+nav a.principal[href] { background: var(--tinta); color: var(--fundo); }
+nav a:not([href]) { border-style: dashed; }
+nav a[href]:hover { background: var(--tinta); color: var(--fundo); }
+nav a.principal[href]:hover { background: none; color: var(--tinta); }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .5rem; }
+.acoes button {
+  min-height: 2.75rem; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer;
+  text-decoration: underline; text-underline-offset: .25em;
+}
+#aviso { min-height: 1.4em; font-size: .9375rem; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+@media (min-width: 56rem) {
+  main { max-width: 76rem; flex-direction: row; align-items: center; gap: 4rem; padding: 2rem 3rem; }
+  .peca { flex: 1.5; min-width: 0; }
+  #cena, #reserva { flex: none; height: min(70vh, 36rem); }
+  #cena { width: 100%; margin: 0; }
+  .dados { flex: 1; min-width: 22rem; }
+  h1 svg { width: 20rem; }
+  .servico { margin-top: 1.5rem; font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
