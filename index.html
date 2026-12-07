@@ -18,21 +18,15 @@
 </head>
 <body>
 <main>
-  <section class="peca" aria-label="Peça em 3D">
-    <canvas id="cena" role="img" aria-label="Dois elos de corrente impressos em 3D. Arraste para girar."></canvas>
-    <svg id="reserva" viewBox="0 0 32 32" aria-hidden="true" hidden><rect x="3" y="10" width="16" height="12" rx="6"/><rect x="13" y="10" width="16" height="12" rx="6"/></svg>
-    <div class="cores" role="group" aria-label="Cor do filamento">
-      <button type="button" data-cor="branco" aria-label="Branco" aria-pressed="true"></button>
-      <button type="button" data-cor="rosa" aria-label="Rosa" aria-pressed="false"></button>
-      <button type="button" data-cor="amarelo" aria-label="Amarelo" aria-pressed="false"></button>
-      <button type="button" data-cor="ciano" aria-label="Ciano" aria-pressed="false"></button>
-    </div>
-  </section>
+  <h1 class="marca" aria-label="Elo Mundo Criativo">
+    <span class="palco">
+      <svg viewBox="34 4.8 400 218" aria-hidden="true"><path id="elo" d="M103.4 67.3H192.3V87.4H128.9V115.7H162.1V137.5H128.9V163C128.9 175 131.5 183 138.2 188.6C118 187.5 103.4 171 103.4 150V137.5H80V115.7H103.4ZM135.4 165.5H194.7L196.4 187.5H157C144.5 187.5 136.3 178.500 135.4 165.500ZM197.5 67.3H222.8V163C222.8 175 227.5 185 235 188.6C212 188.600 197.5 169 197.5 151ZM228.5 165.8H268.9L271.4 187.5H250C238 187.5 229.2 178.5 228.5 165.800ZM349.8 71.1A67.5 62.6 0 1 0 355.2 183.1A62.5 57.1 0 1 1 349.8 71.1ZM315.5 89.7A46.4 48.45 0 1 1 315.5 169.6A38.6 41.4 0 1 0 315.5 89.7Z"/></svg>
+      <canvas id="cena" aria-hidden="true"></canvas>
+    </span>
+    <svg class="nome" viewBox="62 204 342 19.5" aria-hidden="true"><path d="M63.5 222.3V206.4L71.3 218.2L79.6 206.4V222.3M96.3 205.5V215.4A6 6 0 0 0 108.3 215.4V205.5M125.1 222.3V206.4L137.1 221.4V205.5M153.9 206.4H159A7.5 7.5 0 0 1 159 221.4H153.9ZM181.4 213.9A7.6 7.5 0 1 1 196.6 213.9A7.6 7.5 0 1 1 181.4 213.9ZM238.5 208.1A7.5 7.5 0 1 0 238.5 219.7M252.4 222.3V206.4H258.3A3.95 3.95 0 0 1 258.3 214.3H252.4M258 214.3L262.9 222.3M278 205.5V222.3M292.5 222.3L299.6 206.4L306.6 222.3M295.2 216.6H304M316.6 206.4H330.1M323.4 206.4V222.3M343.8 205.5V222.3M359.5 205.5L366.3 221.4L373.2 205.5M387.3 213.9A7.6 7.5 0 1 1 402.5 213.9A7.6 7.5 0 1 1 387.3 213.9Z"/></svg>
+  </h1>
 
   <section class="dados">
-    <h1>
-      <svg viewBox="62 65 342 158" role="img" aria-label="Elo Mundo Criativo"><path d="M103.4 67.3H192.3V87.4H128.9V115.7H162.1V137.5H128.9V163C128.9 175 131.5 183 138.2 188.6C118 187.5 103.4 171 103.4 150V137.5H80V115.7H103.4ZM135.4 165.5H194.7L196.4 187.5H157C144.5 187.5 136.3 178.500 135.4 165.500ZM197.5 67.3H222.8V163C222.8 175 227.5 185 235 188.6C212 188.600 197.5 169 197.5 151ZM228.5 165.8H268.9L271.4 187.5H250C238 187.5 229.2 178.5 228.5 165.800ZM349.8 71.1A67.5 62.6 0 1 0 355.2 183.1A62.5 57.1 0 1 1 349.8 71.1ZM315.5 89.7A46.4 48.45 0 1 1 315.5 169.6A38.6 41.4 0 1 0 315.5 89.7Z"/><path class="fino" d="M63.5 222.3V206.4L71.3 218.2L79.6 206.4V222.3M96.3 205.5V215.4A6 6 0 0 0 108.3 215.4V205.5M125.1 222.3V206.4L137.1 221.4V205.5M153.9 206.4H159A7.5 7.5 0 0 1 159 221.4H153.9ZM181.4 213.9A7.6 7.5 0 1 1 196.6 213.9A7.6 7.5 0 1 1 181.4 213.9ZM238.5 208.1A7.5 7.5 0 1 0 238.5 219.7M252.4 222.3V206.4H258.3A3.95 3.95 0 0 1 258.3 214.3H252.4M258 214.3L262.9 222.3M278 205.5V222.3M292.5 222.3L299.6 206.4L306.6 222.3M295.2 216.6H304M316.6 206.4H330.1M323.4 206.4V222.3M343.8 205.5V222.3M359.5 205.5L366.3 221.4L373.2 205.5M387.3 213.9A7.6 7.5 0 1 1 402.5 213.9A7.6 7.5 0 1 1 387.3 213.9Z"/></svg>
-    </h1>
     <p class="servico">Modelagem e Impressão 3D</p>
     <p class="frase">Criamos com você, do seu jeito.</p>
 
